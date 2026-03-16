@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Добавить книгу{% endblock %}
+
+{% block content %}
+    <h1>Добавить новую книгу</h1>
+    
+    {% if session.username %}
+        <form method="POST">
+            <div>
+                <label for="title">Название книги:</label>
+                <input type="text" id="title" name="title" required>
+            </div>
+            
+            <div>
+                <label for="category" >Категория:</label>
+                <input type="text" id="category" name="category" required>
+            </div>
+            
+            <div>
+                <label for="author">Автор:</label>
+                <input type="text" id="author" name="author" required>
+            </div>
+            
+            <div>
+                <label for="description">Описание:</label>
+                <textarea id="description" name="description" rows="5" required></textarea>
+            </div>
+            
+            <button type="submit">
+                Добавить книгу
+            </button>
+        </form>
+    {% else %}
+        <p>Для добавления книг необходимо <a href="{{ url_for('login') }}">войти в систему</a>.</p>
+    {% endif %}
+{% endblock %}

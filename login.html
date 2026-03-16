@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Вход в систему{% endblock %}
+
+{% block content %}
+    <h1>Вход в систему</h1>
+    
+    {% if error %}
+        <div>
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        <div>
+            <label for="username">Имя пользователя:</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+
+        <div>
+            <label for="password">Пароль:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+
+        <button type="submit">
+            Войти
+        </button>
+    </form>
+
+    <p>
+        Используйте учетные данные:<br>
+        <strong>student / cerber666</strong>
+    </p>
+
+    <p>
+        <a href="{{ url_for('check_session') }}">Проверить статус авторизации</a>
+    </p>
+{% endblock %}
